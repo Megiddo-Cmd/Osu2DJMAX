@@ -1,0 +1,10 @@
+chart_converter
+chart_test
+chart.bin
+chart_test.bin
+*.o
+*.elf
+*.prx
+EBOOT.PBP
+PARAM.SFO
+dist/
