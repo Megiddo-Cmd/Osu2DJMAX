@@ -1,0 +1,16 @@
+TARGET = Osu2DJMAX
+OBJS = src/core/main.o src/core/lifecycle.o src/core/state.o \
+       src/parser/osu_parser.o src/converter/chart_converter.o \
+       src/chart/chart_reader.o src/chart/chart_writer.o
+
+BUILD_PRX = 1
+PSP_FW_VERSION = 661
+
+INCLUDES = -I$(shell pwd)/src
+CFLAGS += -Os -G0 -Wall -DPSP
+LIBS =
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = Osu2DJMAX PRX
+
+PSPSDK=$(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak
