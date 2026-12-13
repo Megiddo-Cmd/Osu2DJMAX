@@ -1,6 +1,7 @@
 CC ?= gcc
 CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Wpedantic
 LDLIBS ?= -lz
+PSPDEV ?= /usr/local/pspdev
 
 CHART_SRCS := src/chart/chart_writer.c src/chart/chart_reader.c
 PARSER_SRCS := src/parser/osu_parser.c
@@ -22,12 +23,12 @@ test: chart_test
 	./chart_test
 
 psp:
-	@command -v psp-config >/dev/null 2>&1 || { echo "PSPDEV/PSPSDK is not installed"; exit 1; }
-	$(MAKE) -f Makefile.psp clean all
+	@PATH="$(PSPDEV)/bin:$$PATH" command -v psp-config >/dev/null 2>&1 || { echo "PSPDEV/PSPSDK is not installed"; exit 1; }
+	PATH="$(PSPDEV)/bin:$$PATH" $(MAKE) -f Makefile.psp clean all
 	@test -s Osu2DJMAX.prx
 
 clean:
 	rm -f chart_converter chart_test chart.bin chart_test.bin Osu2DJMAX.prx EBOOT.PBP
 
 psp-clean:
-	$(MAKE) -f Makefile.psp clean
+	PATH="$(PSPDEV)/bin:$$PATH" $(MAKE) -f Makefile.psp clean

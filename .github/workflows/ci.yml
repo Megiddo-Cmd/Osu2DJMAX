@@ -26,4 +26,4 @@ jobs:
       - name: Build PSP PRX
         run: make psp
       - name: Verify PSP PRX
-        run: file Osu2DJMAX.prx && test -s Osu2DJMAX.prx
+        run: test -s Osu2DJMAX.prx
