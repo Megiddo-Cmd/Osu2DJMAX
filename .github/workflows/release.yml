@@ -1,0 +1,62 @@
+name: Release PC build
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v0.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install zlib development package
+        run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
+      - name: Build and test
+        run: make test && make chart_converter
+      - name: Select release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Package PC release
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.value }}
+        run: |
+          mkdir -p dist
+          tar -czf "dist/Osu2DJMAX-PC-${TAG}.tar.gz" \
+            chart_converter chart_test README.md docs
+          sha256sum dist/* > dist/checksums.txt
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Osu2DJMAX-PC-${{ steps.tag.outputs.value }}
+          path: dist/*
+      - name: Create prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.value }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 && \
+            gh release upload "$TAG" dist/* --clobber || \
+            gh release create "$TAG" dist/* \
+              --target "${GITHUB_SHA}" \
+              --title "Osu2DJMAX PC Conversion Preview ${TAG}" \
+              --notes "PC osu!mania/OSZ conversion build. Native DJMAX engine integration, video decoding, and PSP hardware gameplay are not implemented or verified." \
+              --prerelease
