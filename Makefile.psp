@@ -6,11 +6,10 @@ OBJS = src/core/main.o src/core/lifecycle.o src/core/state.o \
 BUILD_PRX = 1
 PSP_FW_VERSION = 661
 
-INCLUDES = -I$(shell pwd)/src
-CFLAGS += -Os -G0 -Wall -DPSP
+INCDIR = src src/chart src/parser src/converter src/core
+CFLAGS = -Os -G0 -Wall -Wextra -DPSP
+ASFLAGS = $(CFLAGS)
 LIBS =
-EXTRA_TARGETS = EBOOT.PBP
-PSP_EBOOT_TITLE = Osu2DJMAX PRX
 
 PSPSDK=$(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak

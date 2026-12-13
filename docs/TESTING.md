@@ -8,3 +8,6 @@ separately.
 
 PC conversion of a generated 7K OSZ passed with the current chart reader/writer and
 ZIP extraction path. No real PSP or DJMAX native test has been performed.
+
+GitHub Actions builds the PRX using PSPDEV/PSPSDK in the `pspdev/pspdev` container.
+That cross-build does not substitute for PPSSPP or physical PSP loading tests.
